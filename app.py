@@ -63,16 +63,16 @@ def preprocess_sentence(sentence):
     tokens = lemmatizing(tokens)
     return " ".join(tokens)
 
+BEST_MODEL_PATH = './Model/logistic_regression.pkl'
+VECTORIZER_PATH  = './Model/tfidf_vectorizer.pkl'
+
 @st.cache_resource
 def load_models():
-    model_path = './Model/logistic_regression_classifier.pkl'
-    vectorizer_path = './Model/tfidf_vectorizer.pkl'
-    
-    with open(model_path, "rb") as f:
+    with open(BEST_MODEL_PATH, "rb") as f:
         classifier = pickle.load(f)
-    with open(vectorizer_path, "rb") as f:
+    with open(VECTORIZER_PATH, "rb") as f:
         vectorizer = pickle.load(f)
-        
+
     return classifier, vectorizer
 
 classifier, vectorizer = load_models()
